@@ -1,0 +1,64 @@
+
+# Stage 1: Build frontend menggunakan Vite
+FROM node:24-alpine AS frontend
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+
+# Stage 2: Laravel dengan FrankenPHP
+FROM dunglas/frankenphp:1-php8.4-alpine AS runtime
+
+WORKDIR /app
+
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && install-php-extensions \
+       pdo_pgsql \
+       mbstring \
+       curl \
+       intl \
+       zip \
+       bcmath \
+       opcache
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Install dependency Laravel
+COPY composer.json composer.lock ./
+
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --prefer-dist \
+    --no-scripts
+
+# Copy source code
+COPY . .
+
+# Copy hasil build Vite
+COPY --from=frontend /app/public/build ./public/build
+
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    LOG_CHANNEL=stderr \
+    PORT=80
+
+# Persiapkan direktori Laravel
+RUN mkdir -p \
+    storage/framework/cache/data \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/logs \
+    bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache \
+    && composer dump-autoload --no-dev --optimize --no-interaction
+
+COPY Caddyfile /etc/caddy/Caddyfile
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
