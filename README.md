@@ -323,7 +323,7 @@ Seluruh konten dimuat melalui seeder dan dapat dikelola Administrator dari dashb
 
 | Komponen | Teknologi |
 | :--- | :--- |
-| Tutor AI | SnifoxAI (OpenAI-compatible), Google Gemini (`gemini-2.5-flash` bawaan), OpenAI (`gpt-4o-mini` bawaan), dan mode lokal |
+| Tutor AI | Google Gemini (`gemini-2.5-flash` bawaan) dan mode lokal |
 | Video konsultasi | **Jitsi Meet** |
 | Sinyal P2P | **WebRTC** (SDP dan ICE melalui endpoint Laravel) |
 
