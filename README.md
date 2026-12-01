@@ -721,7 +721,7 @@ php vendor/bin/pint       # periksa dan rapikan gaya kode
 | Permintaan dan penerimaan panggilan guru | [ ] | [ ] | [ ] |
 | Dashboard siswa dan admin | [ ] | [ ] | [ ] |
 
-**Bukti pengujian:** [ISI: tautan folder tangkapan layar atau video uji lintas perangkat].
+**Bukti pengujian:** [Folder bukti pengujian](https://drive.google.com/drive/folders/1TUV03o13WEnuU6Ib6M8oEIUaW5AZBj8u?usp=sharing)
 
 ### Kualitas Kode
 
@@ -791,7 +791,7 @@ Rencana pengembangan:
 
 - **Karya orisinal dan belum dipublikasikan.** VirtuLabs dibangun khusus untuk Horizon UMN 2026. Repository diawali dengan **empty initial commit** sesuai ketentuan, diikuti commit pengembangan.
 - **Tanpa template instan.** Website dibangun dengan Laravel, Blade, Tailwind, dan Three.js tanpa WordPress, Wix, atau pembuat situs sejenis.
-- **Penggunaan AI secara bertanggung jawab.** [ISI/KONFIRMASI: jelaskan peran AI dalam pengembangan, misalnya sebagai asisten pengkodean dan penyusunan konten]. Seluruh keluaran AI ditinjau, diuji, dan disesuaikan oleh tim, dan tim bertanggung jawab penuh atas isi proyek. Repository memuat berkas panduan konvensi pengembangan (`CLAUDE.md`, `AGENTS.md`, `.github/skills`) sebagai bukti keterbukaan.
+- **Penggunaan AI secara bertanggung jawab.** Tim memakai asisten AI sebagai alat bantu pengkodean, penyusunan konten, dan dokumentasi. Seluruh keluaran AI ditinjau, diuji, dan disesuaikan oleh tim, yang bertanggung jawab penuh atas isi proyek. Berkas panduan pengembangan (`CLAUDE.md`, `AGENTS.md`) disertakan di repository sebagai bukti keterbukaan.
 - **Asisten AI di dalam produk** diungkapkan jelas kepada pengguna dan dibatasi pada topik sains.
 - **Atribusi pustaka.** Three.js (MIT), Laravel (MIT), Tailwind CSS (MIT), Vite (MIT), Iconify (MIT), dan Jitsi Meet (Apache 2.0).
 
@@ -801,11 +801,11 @@ Rencana pengembangan:
 
 | Nama | Peran | Kontak |
 | :--- | :--- | :--- |
-| [ISI: Nama Anggota 1] | [ISI: peran, misalnya Full-stack dan simulasi 3D] | [ISI: GitHub/email] |
-| [ISI: Nama Anggota 2] | [ISI: peran] | [ISI: GitHub/email] |
-| [ISI: Nama Anggota 3] | [ISI: peran] | [ISI: GitHub/email] |
+| Lingga Sasi Ramadhan | UI/UX Designer | Linggasasi |
+| Muhammad Rava Firdaus Gunawan | Backend Dev | ravafirdaus |
+| Rafid Salman | Frontend Dev | szlmnr |
 
-**Institusi:** [ISI: nama universitas]
+**Institusi:** Gunadarma University
 **Kompetisi:** Horizon UMN 2026 · Website Development · Crack the Egg (SDG 4: Quality Education)
 
 ---
