@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -12,19 +13,43 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('jitsi_calls', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
+
             $table->uuid('call_id')->unique();
             $table->string('room_name')->unique();
-            $table->foreignId('student_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->foreignId('admin_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->foreignId('experiment_id')->nullable()->constrained('experiments')->nullOnDelete();
+
+            $table->integer('student_id')->nullable();
+            $table->integer('admin_id')->nullable();
+            $table->integer('experiment_id')->nullable();
+
+            $table->foreign('student_id')
+                ->references('id')
+                ->on('users')
+                ->nullOnDelete();
+
+            $table->foreign('admin_id')
+                ->references('id')
+                ->on('users')
+                ->nullOnDelete();
+
+            $table->foreign('experiment_id')
+                ->references('id')
+                ->on('experiments')
+                ->nullOnDelete();
+
             $table->string('caller_name');
             $table->string('topic');
             $table->text('notes')->nullable();
-            $table->string('status')->default('ringing')->index();
+
+            $table->string('status')
+                ->default('ringing')
+                ->index();
+
             $table->string('reject_reason')->nullable();
+
             $table->timestamp('started_at')->nullable();
             $table->timestamp('ended_at')->nullable();
+
             $table->timestamps();
         });
     }

@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -12,10 +13,23 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('quiz_results', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('quiz_id')->constrained()->cascadeOnDelete();
+            $table->increments('id');
+
+            $table->integer('user_id');
+            $table->integer('quiz_id');
+
+            $table->foreign('user_id')
+                ->references('id')
+                ->on('users')
+                ->cascadeOnDelete();
+
+            $table->foreign('quiz_id')
+                ->references('id')
+                ->on('quizzes')
+                ->cascadeOnDelete();
+
             $table->decimal('score', 5, 2);
+
             $table->timestamps();
 
             $table->index(['user_id', 'quiz_id']);

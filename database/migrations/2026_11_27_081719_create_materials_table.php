@@ -12,8 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('materials', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('laboratory_id')->constrained()->cascadeOnDelete();
+            $table->increments('id');
+            $table->integer('laboratory_id');
+
+            $table->foreign('laboratory_id')
+                ->references('id')
+                ->on('laboratories')
+                ->cascadeOnDelete();
             $table->string('title');
             $table->text('description')->nullable();
             $table->longText('content');

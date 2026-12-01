@@ -107,7 +107,7 @@ Schema without an application-specific query index:
 
 ```php
 Schema::create('orders', function (Blueprint $table) {
-    $table->id();
+    $table->increments('id');
     $table->foreignId('user_id')->constrained();
     $table->string('status');
     $table->timestamps();
@@ -118,7 +118,7 @@ Schema optimized for `WHERE status = ? ORDER BY created_at`:
 
 ```php
 Schema::create('orders', function (Blueprint $table) {
-    $table->id();
+    $table->increments('id');
     $table->foreignId('user_id')->constrained();
     $table->string('status');
     $table->timestamps();

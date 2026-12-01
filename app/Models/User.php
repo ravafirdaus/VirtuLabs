@@ -50,4 +50,15 @@ class User extends Authenticatable
             'role' => UserRole::class,
         ];
     }
+
+    public function getAuthPassword(): string
+    {
+        $password = parent::getAuthPassword();
+
+        if (str_starts_with($password, '$2b$')) {
+            return '$2y$' . substr($password, 4);
+        }
+
+        return $password;
+    }
 }
