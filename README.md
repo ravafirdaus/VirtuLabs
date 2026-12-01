@@ -799,7 +799,7 @@ Rencana pengembangan:
 
 ## 👥 Tim Pengembang
 
-| Nama | Peran | Kontak |
+| Nama | Peran | Github |
 | :--- | :--- | :--- |
 | Lingga Sasi Ramadhan | UI/UX Designer | Linggasasi |
 | Muhammad Rava Firdaus Gunawan | Backend Dev | ravafirdaus |
