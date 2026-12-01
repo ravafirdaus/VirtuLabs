@@ -27,6 +27,7 @@
             </div>
 
             <div class="hidden items-center gap-2.5 md:flex">
+                <x-jakarta-clock variant="virtulab" />
                 <span class="vl-online mr-1"><span></span> LAB ONLINE</span>
                 @auth
                     <a href="{{ route('dashboard') }}" class="vl-button vl-button-primary">Dashboard</a>

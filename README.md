@@ -54,7 +54,7 @@
 
 | Item | Tautan |
 | :--- | :--- |
-| 🌐 Website (deploy) | **[ISI: https://domain-vercel-atau-netlify-anda]** |
+| 🌐 Website (deploy) | **[https://virtulabs.vercel.app/](https://virtulabs.vercel.app/)** |
 | 📦 Repository GitHub | https://github.com/ravafirdaus/VirtuLabs |
 | 📄 README | `README.md` (berkas ini) |
 | 🔑 Akun demo Administrator | `admin@virtulabs.test` / `password` (hanya untuk lingkungan demo/lokal) |
